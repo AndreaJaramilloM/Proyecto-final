@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container-fluid">
+
+    <div class="row mb-4">
+
+        <div class="col">
+
+            <h2>
+                Bienvenido,
+                <strong>{{ session['usuario_nombre'] }}</strong>
+            </h2>
+
+            <p class="text-muted">
+                Panel principal del Gestor de Gastos Personales.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-3 mb-4">
+
+            <div class="card border-0 shadow">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">Ingresos</h6>
+
+                    <h3 class="text-success">
+                        $ {{ "%.2f"|format(ingresos) }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 mb-4">
+
+            <div class="card border-0 shadow">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">Gastos</h6>
+
+                    <h3 class="text-danger">
+                        $ {{ "%.2f"|format(gastos) }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 mb-4">
+
+            <div class="card border-0 shadow">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">Balance</h6>
+
+                    <h3 class="text-primary">
+                        $ {{ "%.2f"|format(balance) }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 mb-4">
+
+            <div class="card border-0 shadow">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">Categorías</h6>
+
+                    <h3 class="text-warning">
+                        {{ categorias }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-white">
+
+                    <h5>Últimas Transacciones</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-hover">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Fecha</th>
+                                <th>Tipo</th>
+                                <th>Monto</th>
+                                <th>Descripción</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        {% for t in ultimas %}
+
+                            <tr>
+
+                                <td>{{ t.fecha }}</td>
+
+                                <td>{{ t.tipo }}</td>
+
+                                <td>$ {{ t.monto }}</td>
+
+                                <td>{{ t.descripcion }}</td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+
+                                <td colspan="4" class="text-center">
+
+                                    No existen transacciones.
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-white">
+
+                    <h5>Menú Rápido</h5>
+
+                </div>
+
+                <div class="card-body d-grid gap-2">
+
+                    <a href="{{ url_for('main.categorias') }}"
+                       class="btn btn-primary">
+
+                        Categorías
+
+                    </a>
+
+                    <a href="{{ url_for('main.transacciones') }}"
+                       class="btn btn-success">
+
+                        Transacciones
+
+                    </a>
+
+                    <a href="{{ url_for('main.presupuestos') }}"
+                       class="btn btn-warning">
+
+                        Presupuestos
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row">
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h5 class="mb-0">
+
+                        📊 Gastos por Categoría
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="graficoBarras"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    <h5 class="mb-0">
+
+                        🥧 Distribución de Gastos
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="graficoPastel"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-12">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-warning">
+
+                    <h5 class="mb-0">
+
+                        📈 Gastos por Mes
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="graficoLinea"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script id="datos-graficos" type="application/json">
+{
+    "labels_categoria": {{ labels_categoria | tojson }},
+    "valores_categoria": {{ valores_categoria | tojson }},
+    "meses": {{ meses | tojson }},
+    "gastos_mes": {{ gastos_mes | tojson }}
+}
+</script>
+
+{% endblock %}

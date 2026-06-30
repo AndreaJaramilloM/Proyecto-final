@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if categoria %}
+Editar Categoría
+{% else %}
+Nueva Categoría
+{% endif %}
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h4 class="mb-0">
+
+                        {% if categoria %}
+
+                            Editar Categoría
+
+                        {% else %}
+
+                            Nueva Categoría
+
+                        {% endif %}
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Nombre
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="nombre"
+                                class="form-control"
+                                value="{{ categoria.nombre if categoria else '' }}"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Tipo
+
+                            </label>
+
+                            <select
+                                name="tipo"
+                                class="form-select"
+                                required>
+
+                                <option value="">Seleccione...</option>
+
+                                <option value="Ingreso"
+                                    {% if categoria and categoria.tipo == "Ingreso" %}selected{% endif %}>
+
+                                    Ingreso
+
+                                </option>
+
+                                <option value="Gasto"
+                                    {% if categoria and categoria.tipo == "Gasto" %}selected{% endif %}>
+
+                                    Gasto
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Descripción
+
+                            </label>
+
+                            <textarea
+                                name="descripcion"
+                                rows="3"
+                                class="form-control">{{ categoria.descripcion if categoria else '' }}</textarea>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Color
+
+                            </label>
+
+                            <input
+                                type="color"
+                                name="color"
+                                class="form-control form-control-color"
+                                value="{{ categoria.color if categoria else '#0d6efd' }}">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Icono
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="icono"
+                                class="form-control"
+                                placeholder="bi-wallet2"
+                                value="{{ categoria.icono if categoria else 'bi-wallet2' }}">
+
+                        </div>
+
+                        {% if categoria %}
+
+                        <div class="form-check mb-3">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                name="activo"
+                                id="activo"
+                                {% if categoria.activo %}checked{% endif %}>
+
+                            <label
+                                class="form-check-label"
+                                for="activo">
+
+                                Categoría Activa
+
+                            </label>
+
+                        </div>
+
+                        {% endif %}
+
+                        <div class="d-flex justify-content-between">
+
+                            <a href="{{ url_for('main.categorias') }}"
+                               class="btn btn-secondary">
+
+                                Regresar
+
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary">
+
+                                Guardar
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

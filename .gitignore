@@ -1,0 +1,12 @@
+# Variables de entorno — NUNCA subir al repositorio
+.env
+
+# Entorno virtual de Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

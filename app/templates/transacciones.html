@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}
+Transacciones
+{% endblock %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Transacciones</h2>
+
+    <a href="{{ url_for('main.nueva_transaccion') }}"
+       class="btn btn-success">
+
+        <i class="bi bi-plus-circle"></i>
+        Nueva Transacción
+
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>Fecha</th>
+                    <th>Categoría</th>
+                    <th>Tipo</th>
+                    <th>Monto</th>
+                    <th>Método</th>
+                    <th width="180">Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for t in transacciones %}
+
+                <tr>
+
+                    <td>{{ t.fecha }}</td>
+
+                    <td>{{ t.categoria.nombre }}</td>
+
+                    <td>
+
+                        {% if t.tipo=="Ingreso" %}
+
+                            <span class="badge bg-success">
+
+                                Ingreso
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+
+                                Gasto
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        $ {{ "%.2f"|format(t.monto|float) }}
+
+                    </td>
+
+                    <td>
+
+                        {{ t.metodo_pago }}
+
+                    </td>
+
+                    <td>
+
+                        <a href="{{ url_for('main.editar_transaccion', id=t.id_transaccion) }}"
+                           class="btn btn-warning btn-sm">
+
+                            Editar
+
+                        </a>
+
+                        <a href="{{ url_for('main.eliminar_transaccion', id=t.id_transaccion) }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Eliminar esta transacción?')">
+
+                            Eliminar
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="6" class="text-center">
+
+                        No existen transacciones registradas.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

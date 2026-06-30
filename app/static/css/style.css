@@ -1,0 +1,428 @@
+/*==================================================
+GESTOR DE GASTOS PERSONALES
+Andrea Jaramillo
+==================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:#eef2f7;
+
+    color:#333;
+
+}
+
+/*=========================
+NAVBAR
+=========================*/
+
+.navbar{
+
+    background:linear-gradient(90deg,#0d6efd,#0b5ed7);
+
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+
+}
+
+.navbar-brand{
+
+    font-weight:600;
+
+    color:white !important;
+
+}
+
+.nav-link{
+
+    color:white !important;
+
+}
+
+.nav-link:hover{
+
+    opacity:.8;
+
+}
+
+/*=========================
+CARDS
+=========================*/
+
+.card{
+
+    border:none;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+.card-header{
+
+    border-radius:18px 18px 0 0 !important;
+
+}
+
+/*=========================
+BOTONES
+=========================*/
+
+.btn{
+
+    border-radius:10px;
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.btn-primary{
+
+    background:#0d6efd;
+
+    border:none;
+
+}
+
+.btn-success{
+
+    border:none;
+
+}
+
+.btn-warning{
+
+    color:white;
+
+    border:none;
+
+}
+
+.btn-danger{
+
+    border:none;
+
+}
+
+/*=========================
+TABLAS
+=========================*/
+
+.table{
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+.table thead{
+
+    background:#0d6efd;
+
+    color:white;
+
+}
+
+.table-hover tbody tr:hover{
+
+    background:#eef5ff;
+
+}
+/*=========================
+FORMULARIOS
+=========================*/
+
+.form-control,
+.form-select{
+
+    border-radius:12px;
+
+    border:1px solid #dbe3ec;
+
+    padding:10px;
+
+    transition:.3s;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#0d6efd;
+
+    box-shadow:0 0 0 .20rem rgba(13,110,253,.20);
+
+}
+
+/*=========================
+LOGIN
+=========================*/
+
+.login-card{
+
+    margin-top:70px;
+
+}
+
+.login-card .card{
+
+    overflow:hidden;
+
+}
+
+.login-card .card-header{
+
+    background:linear-gradient(135deg,#0d6efd,#4e8cff);
+
+    color:white;
+
+    text-align:center;
+
+}
+
+/*=========================
+DASHBOARD
+=========================*/
+
+.dashboard-card{
+
+    border-left:6px solid #0d6efd;
+
+}
+
+.dashboard-card h6{
+
+    color:#6c757d;
+
+    font-size:14px;
+
+    margin-bottom:8px;
+
+}
+
+.dashboard-card h3{
+
+    font-weight:700;
+
+    margin:0;
+
+}
+
+.ingreso{
+
+    border-left-color:#198754;
+
+}
+
+.gasto{
+
+    border-left-color:#dc3545;
+
+}
+
+.balance{
+
+    border-left-color:#0d6efd;
+
+}
+
+.categoria{
+
+    border-left-color:#ffc107;
+
+}
+
+/*=========================
+BADGES
+=========================*/
+
+.badge{
+
+    padding:8px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+}
+
+/*=========================
+TÍTULOS
+=========================*/
+
+h1,h2,h3,h4,h5{
+
+    font-weight:600;
+
+}
+
+.text-muted{
+
+    font-size:14px;
+
+}
+
+/*=========================
+ALERTAS
+=========================*/
+
+.alert{
+
+    border:none;
+
+    border-radius:12px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+/*=========================
+ICONOS
+=========================*/
+
+.bi{
+
+    margin-right:5px;
+
+}
+
+/*=========================
+ANIMACIONES
+=========================*/
+
+.card,
+.btn,
+.table{
+
+    animation:fadeIn .5s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*=========================
+FOOTER
+=========================*/
+
+footer{
+
+    margin-top:40px;
+
+    padding:20px;
+
+    text-align:center;
+
+    color:#777;
+
+    font-size:14px;
+
+}
+
+/*=========================
+RESPONSIVE
+=========================*/
+
+@media(max-width:768px){
+
+    h2{
+
+        font-size:24px;
+
+    }
+
+    .table{
+
+        font-size:14px;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+        margin-bottom:8px;
+
+    }
+
+}
+
+/*=========================
+SCROLLBAR
+=========================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#0d6efd;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#eef2f7;
+
+}
+
+/*=========================
+CANVAS (CHART.JS)
+=========================*/
+
+canvas{
+
+    width:100% !important;
+
+    max-height:350px;
+
+}

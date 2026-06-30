@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}
+Reportes
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+
+        Reporte de Transacciones
+
+    </h2>
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+
+                Filtros
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-3">
+
+                        <label>Fecha Inicio</label>
+
+                        <input
+                            type="date"
+                            name="fecha_inicio"
+                            class="form-control"
+                            value="{{ fecha_inicio if fecha_inicio else '' }}">
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label>Fecha Fin</label>
+
+                        <input
+                            type="date"
+                            name="fecha_fin"
+                            class="form-control"
+                            value="{{ fecha_fin if fecha_fin else '' }}">
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label>Categoría</label>
+
+                        <select
+                            name="categoria"
+                            class="form-select">
+
+                            <option value="">Todas</option>
+
+                            {% for c in categorias %}
+
+                            <option
+                                value="{{ c.id_categoria }}"
+                                {% if categoria_id == c.id_categoria|string %}selected{% endif %}>
+
+                                {{ c.nombre }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label>Tipo</label>
+
+                        <select
+                            name="tipo"
+                            class="form-select">
+
+                            <option value="">Todos</option>
+
+                            <option value="Ingreso"
+                            {% if tipo=="Ingreso" %}selected{% endif %}>
+
+                                Ingreso
+
+                            </option>
+
+                            <option value="Gasto"
+                            {% if tipo=="Gasto" %}selected{% endif %}>
+
+                                Gasto
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+
+                    <button
+                        class="btn btn-primary">
+
+                        Buscar
+
+                    </button>
+                    
+                    <a href="{{ url_for('main.exportar_csv') }}" class="btn btn-success">
+    <i class="bi bi-download"></i> Exportar CSV
+</a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-6">
+
+            <div class="card border-success shadow">
+
+                <div class="card-body">
+
+                    <h5>
+
+                        Total Ingresos
+
+                    </h5>
+
+                    <h3 class="text-success">
+
+                        $ {{ "%.2f"|format(total_ingresos) }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card border-danger shadow">
+
+                <div class="card-body">
+
+                    <h5>
+
+                        Total Gastos
+
+                    </h5>
+
+                    <h3 class="text-danger">
+
+                        $ {{ "%.2f"|format(total_gastos) }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h5 class="mb-0">
+
+                Resultado
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Fecha</th>
+                        <th>Categoría</th>
+                        <th>Tipo</th>
+                        <th>Monto</th>
+                        <th>Descripción</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for t in transacciones %}
+
+                    <tr>
+
+                        <td>{{ t.fecha }}</td>
+
+                        <td>{{ t.categoria.nombre }}</td>
+
+                        <td>{{ t.tipo }}</td>
+
+                        <td>
+
+                            $ {{ "%.2f"|format(t.monto) }}
+
+                        </td>
+
+                        <td>{{ t.descripcion }}</td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="5"
+                            class="text-center">
+
+                            No existen registros.
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}
+Gemini IA
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h3>
+
+                        🤖 Asistente Financiero IA
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+
+                        Analiza automáticamente tus ingresos,
+                        gastos y presupuesto utilizando Gemini AI.
+
+                    </p>
+
+                    <form method="POST">
+
+    <button
+        type="submit"
+        class="btn btn-primary btn-lg">
+
+        Analizar mis gastos
+
+    </button>
+
+</form>
+
+                    <hr>
+
+                    <div class="alert alert-info">
+
+                        <h5>
+
+                            Resultado del análisis
+
+                        </h5>
+
+                        {% if resultado %}
+
+<div class="border rounded p-3 bg-white">
+
+<pre style="white-space:pre-wrap;
+font-size:16px;
+font-family:Segoe UI;
+border:none;
+margin:0;">
+{{ resultado }}
+</pre>
+
+</div>
+
+{% else %}
+
+<p>
+
+Aquí aparecerá el análisis generado por Gemini.
+
+</p>
+
+{% endif %}
+</div>
+
+</div>
+
+{% endblock %}
+

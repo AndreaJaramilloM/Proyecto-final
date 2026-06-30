@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}
+Presupuestos
+{% endblock %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Presupuestos</h2>
+
+    <a href="{{ url_for('main.nuevo_presupuesto') }}"
+       class="btn btn-warning text-white">
+
+        <i class="bi bi-plus-circle"></i>
+
+        Nuevo Presupuesto
+
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>Categoría</th>
+                    <th>Límite</th>
+                    <th>Mes</th>
+                    <th>Año</th>
+                    <th width="180">Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for presupuesto in presupuestos %}
+
+                <tr>
+
+                    <td>
+
+                        {{ presupuesto.categoria.nombre }}
+
+                    </td>
+
+                    <td>
+
+                        $ {{ "%.2f"|format(presupuesto.monto_limite|float) }}
+
+                    </td>
+
+                    <td>
+
+                        {{ presupuesto.mes }}
+
+                    </td>
+
+                    <td>
+
+                        {{ presupuesto.anio }}
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="{{ url_for('main.editar_presupuesto', id=presupuesto.id_presupuesto) }}"
+                            class="btn btn-warning btn-sm">
+
+                            Editar
+
+                        </a>
+
+                        <a
+                            href="{{ url_for('main.eliminar_presupuesto', id=presupuesto.id_presupuesto) }}"
+                            class="btn btn-danger btn-sm"
+                            onclick="return confirm('¿Eliminar este presupuesto?')">
+
+                            Eliminar
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="5"
+                        class="text-center">
+
+                        No existen presupuestos registrados.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
